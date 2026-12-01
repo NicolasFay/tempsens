@@ -1,15 +1,15 @@
 import time
 import logging
 from collections import deque
-
 from gpiozero import LED
 
 from config import load_settings
-from monitor import AlertState
-from notifier import EmailNotifier
-from sensor import TMP102
-from graph import make_graph_png
-from telegram_bot import TelegramBot
+
+from components.monitor import AlertState
+from components.notifier import EmailNotifier
+from components.sensor import TMP102
+from components.graph import make_graph_png
+from components.telegram_bot import TelegramBot
 
 logging.basicConfig(
     level=logging.INFO,
