@@ -44,6 +44,10 @@ def main():
             should_alert = state.update(temp, time.time())
             #led.value = state.below_thresh
 
+            if not bot.thread.is_alive():
+                logger.error("Telegram thread died, restarting")
+                bot.start()
+            
             if should_alert:
                 try:
                     graph = make_graph_png(list(records), s.temp_threshold_f,
