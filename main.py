@@ -33,7 +33,8 @@ def main():
         get_latest_temp=lambda: records[-1] if records else None,
     )
     bot.start()
-    
+
+    loop_count = 0
     while True:
         try:
             temp = sensor.read_f()
@@ -56,6 +57,11 @@ def main():
         except Exception as e:
             logger.error("Loop Error: %s", e)
 
+        # heart beat for the program logs
+        loop_count += 1
+        if loop_count % 10 == 0:
+            logger.info("alive: temp=%.1f records=%d", temp, len(records))
+        
         time.sleep(s.check_interval)
 
 if __name__ == "__main__":
