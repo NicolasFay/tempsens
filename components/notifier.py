@@ -63,7 +63,7 @@ class EmailNotifier:
 
 
         try:
-            with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
+            with smtplib.SMTP_SSL('smtp.gmail.com', 465, timeout=30) as smtp:
                 smtp.login(self.sender, self.password)
                 smtp.send_message(msg)
             logger.info("Alert email sent!")
