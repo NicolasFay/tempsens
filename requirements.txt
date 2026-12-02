@@ -3,3 +3,5 @@ smbus2
 python-dotenv
 pyyaml
 python-telegram-bot
+gpiozero
+dotenv
