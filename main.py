@@ -15,6 +15,7 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(levelname)s %(name)s: %(message)s",
 )
+logging.getLogger("httpx").setLevel(logging.WARNING) # hides telegram token
 
 def main():
     logger = logging.getLogger(__name__) 

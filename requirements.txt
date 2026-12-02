@@ -5,3 +5,4 @@ pyyaml
 python-telegram-bot
 gpiozero
 dotenv
+lgpio
