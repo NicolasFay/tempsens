@@ -1,7 +1,7 @@
 import time
 import logging
 from collections import deque
-from gpiozero import LED
+#from gpiozero import LED
 
 from config import load_settings
 
@@ -19,7 +19,7 @@ logging.basicConfig(
 def main():
     logger = logging.getLogger(__name__) 
     s = load_settings()
-    led = LED(17)
+    #led = LED(17)
     sensor = TMP102()
     state = AlertState(s.temp_threshold_f, s.alert_cooldown)
     notifier = EmailNotifier(s.smtp_email, s.smtp_password,
@@ -40,7 +40,7 @@ def main():
             logger.info("Current Temp: %.2f°F", temp)
 
             should_alert = state.update(temp, time.time())
-            led.value = state.below_thresh
+            #led.value = state.below_thresh
 
             if should_alert:
                 try:
