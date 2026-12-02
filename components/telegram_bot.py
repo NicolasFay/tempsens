@@ -33,5 +33,7 @@ class TelegramBot:
             asyncio.set_event_loop(asyncio.new_event_loop())
             self.app.run_polling(stop_signals=None)  # signals only work in the main thread
 
-        threading.Thread(target=run, daemon=True, name="telegram").start()
+        # keeps a reference of itself so we can check if its alive
+        self.thread = threading.Thread(target=run, daemon=True, name="telegram")
+        self.thread.start()
         logger.info("Telegram bot started")
