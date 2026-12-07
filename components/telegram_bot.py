@@ -14,14 +14,23 @@ class TelegramBot:
         self.get_latest_temp = get_latest_temp  # callable returning float or None
         self.state = state
         self.app = Application.builder().token(token).build()
-        self.app.add_handler(CommandHandler("temp", self._temp))
         self.app.add_handler(CommandHandler("start", self._temp))
+        self.app.add_handler(CommandHandler("help", self._help))
+        self.app.add_handler(CommandHandler("temp", self._temp))
         self.app.add_handler(CommandHandler("notifoff", self._notif_disable))
         self.app.add_handler(CommandHandler("notifon", self._notif_enable))
 
     def _authorized(self, update: Update) -> bool:
         return update.effective_chat.id == self.chat_id
 
+    async def _help(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
+        """list available commands"""
+        if not self._authorized(update):
+            logger.warning("Ignored message from chat %s", update.effective_chat.id)
+            return
+        text = "* /temp - check current temp \n* /notifon - turn on email notification \n* /notifoff - turn off email notifications"
+        await update.message.reply_text(text)
+        
     async def _temp(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
         """get the most recent temperature reading and send a reply message"""
         if not self._authorized(update):
