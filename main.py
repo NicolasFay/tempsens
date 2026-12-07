@@ -27,10 +27,20 @@ def main():
                              s.receiver_email, s.temp_threshold_f)
     records = deque(maxlen=s.records_kept)
 
+    def get_graph(records):
+        try:
+            rec = list(records)
+            if rec < 2:
+                return None
+            return make_graph_png(rec, s.temp_threshold_f, s.check_interval)
+        except Exception as e:
+            logger.error("Error converting records to list")
+    
     bot = TelegramBot(
         s.telegram_token,
         s.telegram_chat_id,
         get_latest_temp=lambda: records[-1] if records else None,
+        get_graph=get_graph(records),
         state=state
     )
     bot.start()
