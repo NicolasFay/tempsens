@@ -14,7 +14,8 @@ DEFAULT_CONFIG = {
     "temp_threshold_f": 70.0,
     "check_interval": 60,
     "alert_cooldown": 3600,
-    "records_kept": 60
+    "records_kept": 60,
+    "required_readings": 10
 }
 
 @dataclass(frozen=True)

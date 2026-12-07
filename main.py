@@ -22,7 +22,7 @@ def main():
     s = load_settings()
     #led = LED(17)
     sensor = TMP102()
-    state = AlertState(s.temp_threshold_f, s.alert_cooldown)
+    state = AlertState(s.temp_threshold_f, s.alert_cooldown, s.required_readings)
     notifier = EmailNotifier(s.smtp_email, s.smtp_password,
                              s.receiver_email, s.temp_threshold_f)
     records = deque(maxlen=s.records_kept)
