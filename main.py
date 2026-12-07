@@ -31,6 +31,7 @@ def main():
         s.telegram_token,
         s.telegram_chat_id,
         get_latest_temp=lambda: records[-1] if records else None,
+        state=state
     )
     bot.start()
 

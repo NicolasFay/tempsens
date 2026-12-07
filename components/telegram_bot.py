@@ -9,22 +9,42 @@ logger = logging.getLogger(__name__)
 
 
 class TelegramBot:
-    def __init__(self, token, chat_id, get_latest_temp):
+    def __init__(self, token, chat_id, get_latest_temp, state):
         self.chat_id = chat_id
         self.get_latest_temp = get_latest_temp  # callable returning float or None
+        self.state = state
         self.app = Application.builder().token(token).build()
         self.app.add_handler(CommandHandler("temp", self._temp))
         self.app.add_handler(CommandHandler("start", self._temp))
+        self.app.add_handler(CommandHandler("notifoff", self._notif_disable))
+        self.app.add_handler(CommandHandler("notifon", self._notif_enable))
 
     def _authorized(self, update: Update) -> bool:
         return update.effective_chat.id == self.chat_id
 
     async def _temp(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
+        """get the most recent temperature reading and send a reply message"""
         if not self._authorized(update):
             logger.warning("Ignored message from chat %s", update.effective_chat.id)
             return
         temp = self.get_latest_temp()
         text = "No reading yet." if temp is None else f"Current temp: {temp:.1f}°F"
+        await update.message.reply_text(text)
+
+    async def _notif_disable(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
+        """turn OFF email notifications"""
+        if not self._authorized(update):
+            logger.warning("Ignored message from chat %s", update.effective_chat.id)
+            return
+        text = "Email Notifications Disabled" if self.state.disable() else "Notifications are already off"
+        await update.message.reply_text(text)
+
+    async def _notif_enable(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
+        """turn ON email notifications"""
+        if not self._authorized(update):
+            logger.warning("Ignored message from chat %s", update.effective_chat.id)
+            return
+        text = "Email Notifications Enabled" if self.state.enable() else "Notifications are already on"
         await update.message.reply_text(text)
 
     def start(self):
