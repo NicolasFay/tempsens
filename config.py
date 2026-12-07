@@ -30,6 +30,7 @@ class Settings:
     image_path: Path
     telegram_token: str = field(repr=False)
     telegram_chat_id: int
+    required_readings: int
 
 def load_settings() -> Settings:
     load_environment(BASE_DIR / ".env")
@@ -45,6 +46,7 @@ def load_settings() -> Settings:
         image_path=BASE_DIR / "images" / "hi.png",
         telegram_token=os.environ["TELEGRAM_TOKEN"],
         telegram_chat_id=int(os.environ["TELEGRAM_CHAT_ID"]),
+        required_readings=int(cfg["required_readings"]),
     )
 
 def load_config(filepath="config.yaml"):
