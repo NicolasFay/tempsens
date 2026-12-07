@@ -28,9 +28,11 @@ class TelegramBot:
         if not self._authorized(update):
             logger.warning("Ignored message from chat %s", update.effective_chat.id)
             return
-        text = ("/temp\t- check current temp \n" +
-                "/notifon\t- turn on email notification \n" + 
-                "/notifoff\t- turn off email notifications")
+        text = (
+            "/temp      - check current temp"
+            "/notifon   - turn on email notifications"
+            "/notifoff  - turn off email notifications"
+        )
         await update.message.reply_text(text)
         
     async def _temp(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
