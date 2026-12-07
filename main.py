@@ -36,6 +36,7 @@ def main():
     bot.start()
 
     loop_count = 0
+    temp = None
     while True:
         try:
             temp = sensor.read_f()
